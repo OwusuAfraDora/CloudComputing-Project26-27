@@ -11,7 +11,7 @@ service:
   influxdb:
     image: influxdb:2.7
     ports:
-      "8086:8086"
+      - "8086:8086"
     
     enviroment:
       DOCKER_INFLUXDB_INIT_MODE: setup
@@ -39,10 +39,7 @@ service:
       - ./nodered/data:/data
     depends_on:
       influxdb:
-        condition: service_healthy
       mosquitto:
-        condition:service_healthy
-
     restart: unless-stopped
   
   controller:
@@ -53,5 +50,6 @@ service:
     - mosquitto
     restart: unless-stopped
 volumes:
+  mosquitto_data:
   influxdb_data:
   influxdb_config:
