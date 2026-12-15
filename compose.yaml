@@ -5,25 +5,23 @@ services:
       - "1883:1883"
     volumes:
       - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
-      - mosquitto-data:/mosquitto/data
+      - mosquitto_data:/mosquitto/data
     restart: unless-stopped
 
   influxdb:
     image: influxdb:2.7
     ports:
       - "8086:8086"
-    
-    enviroment:
+    environment:
       DOCKER_INFLUXDB_INIT_MODE: setup
       DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_USER}
       DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_PASSWORD}
       DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG}
       DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET}
       DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN}
-
-    volumes: 
-     - influxdb_data:/var/lib/influxdb2
-     - influxdb-config:/etc/influxdb2
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
     restart: unless-stopped
 
   nodered:
@@ -38,17 +36,18 @@ services:
     volumes:
       - ./nodered/data:/data
     depends_on:
-      influxdb:
-      mosquitto:
+      - influxdb
+      - mosquitto
     restart: unless-stopped
-  
+
   controller:
     build: ./controller
-    enviroment:
-      MQTT_BROKER:mosquitto
+    environment:
+      MQTT_BROKER: mosquitto
     depends_on:
-    - mosquitto
+      - mosquitto
     restart: unless-stopped
+
 volumes:
   mosquitto_data:
   influxdb_data:
