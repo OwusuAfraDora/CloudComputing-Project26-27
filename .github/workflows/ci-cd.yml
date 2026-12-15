@@ -20,4 +20,8 @@ jobs:
         uses: hadolint/ hadolint-action@v3.1.0
         with:
           dockerfile: "nodered/Dockerfile"
+      - name: Lint Dockerfiles
+        run: |
+          docker run --rm -i hadolint/hadolint < controller/Dockerfile
+          docker run --rm -i hadolint/hadolint < nodered/Dockerfile
       
