@@ -24,4 +24,17 @@ jobs:
         run: |
           docker run --rm -i hadolint/hadolint < controller/Dockerfile
           docker run --rm -i hadolint/hadolint < nodered/Dockerfile
-      
+  deploy:
+    needs: [validate, smoke]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, student-vm]
+    defaults:
+      run:
+        working-directory: opt/stack
+    steps:
+      - name: Update code
+        run: git pull --ff-only origin main
+      - name: Deploy stack
+        run: docker compose up -d --build --remove-orphans
+      - name: Verify containers are running
+        run: docker compose ps --status running
