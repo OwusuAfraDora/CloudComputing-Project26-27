@@ -385,6 +385,7 @@
         ]
     },
     {
+<<<<<<< HEAD
         "id": "e16f04a5ce32099b",
         "type": "influxdb out",
         "z": "f6f2187d.f17ca8",
@@ -445,11 +446,49 @@
                 "50319a60165a4f9f"
             ]
         ]
+=======
+        "id": "22998750db936550",
+        "type": "influxdb batch",
+        "z": "f6f2187d.f17ca8",
+        "precision": "",
+        "retentionPolicy": "",
+        "name": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "organisation",
+        "bucket": "bucket",
+        "x": 820,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "e16f04a5ce32099b",
+        "type": "influxdb out",
+        "z": "f6f2187d.f17ca8",
+        "influxdb": "b9cc8403d2db1c62",
+        "name": "influxdb out",
+        "measurement": "",
+        "precision": "u",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "organisation",
+        "bucket": "bucket",
+        "x": 750,
+        "y": 280,
+        "wires": []
+>>>>>>> 45c420925dd66aeae453772731d3d6b554cd395f
     },
     {
         "id": "b9cc8403d2db1c62",
         "type": "influxdb",
+<<<<<<< HEAD
         "hostname": "influxdb",
+=======
+        "hostname": "127.0.0.1",
+>>>>>>> 45c420925dd66aeae453772731d3d6b554cd395f
         "port": 8086,
         "protocol": "http",
         "database": "controller",
@@ -462,6 +501,7 @@
         "rejectUnauthorized": true
     },
     {
+<<<<<<< HEAD
         "id": "2545cd06c080141b",
         "type": "mqtt-broker",
         "name": "mqtt",
@@ -494,6 +534,9 @@
     },
     {
         "id": "42a50cf96655ca59",
+=======
+        "id": "188142baa0e9d657",
+>>>>>>> 45c420925dd66aeae453772731d3d6b554cd395f
         "type": "global-config",
         "env": [],
         "modules": {
