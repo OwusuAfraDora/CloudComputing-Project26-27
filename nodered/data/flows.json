@@ -92,7 +92,7 @@
         "wires": [
             [
                 "5207b801cd237a6d",
-                "e16f04a5ce32099b"
+                "3e15ba54edf45d2e"
             ]
         ]
     },
@@ -108,7 +108,7 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 720,
+        "x": 780,
         "y": 340,
         "wires": []
     },
@@ -169,7 +169,7 @@
         "wires": [
             [
                 "5207b801cd237a6d",
-                "e16f04a5ce32099b"
+                "3e15ba54edf45d2e"
             ]
         ]
     },
@@ -197,7 +197,7 @@
         "wires": [
             [
                 "5207b801cd237a6d",
-                "e16f04a5ce32099b"
+                "3e15ba54edf45d2e"
             ]
         ]
     },
@@ -258,7 +258,7 @@
         "wires": [
             [
                 "5207b801cd237a6d",
-                "e16f04a5ce32099b"
+                "3e15ba54edf45d2e"
             ]
         ]
     },
@@ -343,7 +343,7 @@
         "to": "",
         "reg": false,
         "x": 520,
-        "y": 300,
+        "y": 260,
         "wires": [
             [
                 "5207b801cd237a6d",
@@ -374,7 +374,7 @@
         "repair": false,
         "outputs": 2,
         "x": 350,
-        "y": 300,
+        "y": 260,
         "wires": [
             [
                 "83d8b43e73b6f325"
@@ -390,14 +390,14 @@
         "z": "f6f2187d.f17ca8",
         "influxdb": "b9cc8403d2db1c62",
         "name": "influxdb out",
-        "measurement": "",
+        "measurement": "joystick",
         "precision": "u",
         "retentionPolicy": "",
         "database": "database",
         "precisionV18FluxV20": "ms",
         "retentionPolicyV18Flux": "",
-        "org": "organisation",
-        "bucket": "bucket",
+        "org": "vives",
+        "bucket": "controller",
         "x": 750,
         "y": 280,
         "wires": []
@@ -420,7 +420,8 @@
         "wires": [
             [
                 "17d8b1dcbc0c6ff3",
-                "9ddc35fc79138719"
+                "9ddc35fc79138719",
+                "e16f04a5ce32099b"
             ]
         ]
     },
@@ -447,6 +448,24 @@
         ]
     },
     {
+        "id": "3e15ba54edf45d2e",
+        "type": "influxdb out",
+        "z": "f6f2187d.f17ca8",
+        "influxdb": "b9cc8403d2db1c62",
+        "name": "influxdb out",
+        "measurement": "buttons",
+        "precision": "u",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "vives",
+        "bucket": "controller",
+        "x": 750,
+        "y": 500,
+        "wires": []
+    },
+    {
         "id": "b9cc8403d2db1c62",
         "type": "influxdb",
         "hostname": "influxdb",
@@ -456,8 +475,8 @@
         "name": "influxdb",
         "usetls": false,
         "tls": "",
-        "influxdbVersion": "1.x",
-        "url": "http://localhost:8086",
+        "influxdbVersion": "2.0",
+        "url": "http://influxdb:8086",
         "timeout": 10,
         "rejectUnauthorized": true
     },
@@ -493,7 +512,7 @@
         "sessionExpiry": ""
     },
     {
-        "id": "42a50cf96655ca59",
+        "id": "3801fe17067c0d06",
         "type": "global-config",
         "env": [],
         "modules": {
