@@ -1,43 +1,30 @@
 [
     {
-        "id": "e16f04a5ce32099b",
-        "type": "influxdb out",
+        "id": "33b4d1295b08fc43",
+        "type": "change",
         "z": "f6f2187d.f17ca8",
-        "influxdb": "b9cc8403d2db1c62",
-        "name": "influxdb out",
-        "measurement": "joystick",
-        "precision": "u",
-        "retentionPolicy": "",
-        "database": "database",
-        "precisionV18FluxV20": "ms",
-        "retentionPolicyV18Flux": "",
-        "org": "organisation",
-        "bucket": "bucket",
-        "x": 810,
-        "y": 480,
-        "wires": []
-    },
-    {
-        "id": "b9cc8403d2db1c62",
-        "type": "influxdb",
-        "hostname": "influxdb",
-        "port": 8086,
-        "protocol": "http",
-        "database": "controller",
-        "name": "influxdb",
-        "usetls": false,
-        "tls": "",
-        "influxdbVersion": "2.0",
-        "url": "http://influxdbt:8086",
-        "timeout": 10,
-        "rejectUnauthorized": true
-    },
-    {
-        "id": "f19efdc5a119c0da",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "node-red-contrib-influxdb": "0.7.0"
-        }
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"B\":50}",
+                "tot": "json"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 720,
+        "wires": [
+            [
+                "5207b801cd237a6d",
+                "15a09653980f130b"
+            ]
+        ]
     }
 ]
