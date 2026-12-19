@@ -91,7 +91,8 @@
         "y": 380,
         "wires": [
             [
-                "5207b801cd237a6d"
+                "5207b801cd237a6d",
+                "e16f04a5ce32099b"
             ]
         ]
     },
@@ -167,7 +168,8 @@
         "y": 420,
         "wires": [
             [
-                "5207b801cd237a6d"
+                "5207b801cd237a6d",
+                "e16f04a5ce32099b"
             ]
         ]
     },
@@ -194,7 +196,8 @@
         "y": 500,
         "wires": [
             [
-                "5207b801cd237a6d"
+                "5207b801cd237a6d",
+                "e16f04a5ce32099b"
             ]
         ]
     },
@@ -254,7 +257,8 @@
         "y": 540,
         "wires": [
             [
-                "5207b801cd237a6d"
+                "5207b801cd237a6d",
+                "e16f04a5ce32099b"
             ]
         ]
     },
@@ -281,7 +285,8 @@
         "y": 200,
         "wires": [
             [
-                "5207b801cd237a6d"
+                "5207b801cd237a6d",
+                "e16f04a5ce32099b"
             ]
         ]
     },
@@ -341,7 +346,8 @@
         "y": 300,
         "wires": [
             [
-                "5207b801cd237a6d"
+                "5207b801cd237a6d",
+                "e16f04a5ce32099b"
             ]
         ]
     },
@@ -379,20 +385,38 @@
         ]
     },
     {
-        "id": "e82edb53ac554b2c",
+        "id": "e16f04a5ce32099b",
+        "type": "influxdb out",
+        "z": "f6f2187d.f17ca8",
+        "influxdb": "b9cc8403d2db1c62",
+        "name": "influxdb out",
+        "measurement": "",
+        "precision": "u",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "organisation",
+        "bucket": "bucket",
+        "x": 750,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "bbfef27f7821c441",
         "type": "mqtt in",
         "z": "f6f2187d.f17ca8",
-        "name": "Joystickdata",
-        "topic": "jostick",
+        "name": "",
+        "topic": "controller/joystick",
         "qos": "2",
         "datatype": "auto-detect",
-        "broker": "",
+        "broker": "2545cd06c080141b",
         "nl": false,
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 170,
-        "y": 320,
+        "x": 140,
+        "y": 300,
         "wires": [
             [
                 "17d8b1dcbc0c6ff3",
@@ -401,25 +425,79 @@
         ]
     },
     {
-        "id": "a508827a7c3c82b7",
+        "id": "6d9e2325e8b43c77",
         "type": "mqtt in",
         "z": "f6f2187d.f17ca8",
-        "name": "Buttonsdata",
-        "topic": "buttons",
+        "name": "",
+        "topic": "controller/buttons",
         "qos": "2",
         "datatype": "auto-detect",
-        "broker": "",
+        "broker": "2545cd06c080141b",
         "nl": false,
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 170,
-        "y": 540,
+        "x": 140,
+        "y": 400,
         "wires": [
             [
                 "d57b5b99b68b526a",
                 "50319a60165a4f9f"
             ]
         ]
+    },
+    {
+        "id": "b9cc8403d2db1c62",
+        "type": "influxdb",
+        "hostname": "influxdb",
+        "port": 8086,
+        "protocol": "http",
+        "database": "controller",
+        "name": "influxdb",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "1.x",
+        "url": "http://localhost:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "2545cd06c080141b",
+        "type": "mqtt-broker",
+        "name": "mqtt",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "42a50cf96655ca59",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-influxdb": "0.7.0"
+        }
     }
 ]
