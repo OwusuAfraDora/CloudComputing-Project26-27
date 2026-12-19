@@ -78,7 +78,7 @@
                 "t": "set",
                 "p": "payload",
                 "pt": "msg",
-                "to": "{\"A\":false}",
+                "to": "{\"A\":-50}",
                 "tot": "json"
             }
         ],
@@ -155,7 +155,7 @@
                 "t": "set",
                 "p": "payload",
                 "pt": "msg",
-                "to": "{\"A\":true}",
+                "to": "{\"A\":50}",
                 "tot": "json"
             }
         ],
@@ -183,7 +183,7 @@
                 "t": "set",
                 "p": "payload",
                 "pt": "msg",
-                "to": "{\"B\":false}",
+                "to": "{\"B\":-50}",
                 "tot": "json"
             }
         ],
@@ -244,7 +244,7 @@
                 "t": "set",
                 "p": "payload",
                 "pt": "msg",
-                "to": "{\"B\":true}",
+                "to": "{\"B\":50}",
                 "tot": "json"
             }
         ],
@@ -324,6 +324,87 @@
         ]
     },
     {
+        "id": "e16f04a5ce32099b",
+        "type": "influxdb out",
+        "z": "f6f2187d.f17ca8",
+        "influxdb": "b9cc8403d2db1c62",
+        "name": "influxdb out",
+        "measurement": "joystick",
+        "precision": "u",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "vives",
+        "bucket": "controller",
+        "x": 750,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "bbfef27f7821c441",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "controller/joystick",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "2545cd06c080141b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 300,
+        "wires": [
+            [
+                "17d8b1dcbc0c6ff3",
+                "e16f04a5ce32099b",
+                "9ddc35fc79138719"
+            ]
+        ]
+    },
+    {
+        "id": "6d9e2325e8b43c77",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "controller/buttons",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "2545cd06c080141b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 400,
+        "wires": [
+            [
+                "d57b5b99b68b526a",
+                "50319a60165a4f9f"
+            ]
+        ]
+    },
+    {
+        "id": "3e15ba54edf45d2e",
+        "type": "influxdb out",
+        "z": "f6f2187d.f17ca8",
+        "influxdb": "b9cc8403d2db1c62",
+        "name": "influxdb out",
+        "measurement": "buttons",
+        "precision": "u",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "vives",
+        "bucket": "controller",
+        "x": 750,
+        "y": 500,
+        "wires": []
+    },
+    {
         "id": "83d8b43e73b6f325",
         "type": "change",
         "z": "f6f2187d.f17ca8",
@@ -385,87 +466,6 @@
         ]
     },
     {
-        "id": "e16f04a5ce32099b",
-        "type": "influxdb out",
-        "z": "f6f2187d.f17ca8",
-        "influxdb": "b9cc8403d2db1c62",
-        "name": "influxdb out",
-        "measurement": "joystick",
-        "precision": "u",
-        "retentionPolicy": "",
-        "database": "database",
-        "precisionV18FluxV20": "ms",
-        "retentionPolicyV18Flux": "",
-        "org": "vives",
-        "bucket": "controller",
-        "x": 750,
-        "y": 280,
-        "wires": []
-    },
-    {
-        "id": "bbfef27f7821c441",
-        "type": "mqtt in",
-        "z": "f6f2187d.f17ca8",
-        "name": "",
-        "topic": "controller/joystick",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "2545cd06c080141b",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 140,
-        "y": 300,
-        "wires": [
-            [
-                "17d8b1dcbc0c6ff3",
-                "9ddc35fc79138719",
-                "e16f04a5ce32099b"
-            ]
-        ]
-    },
-    {
-        "id": "6d9e2325e8b43c77",
-        "type": "mqtt in",
-        "z": "f6f2187d.f17ca8",
-        "name": "",
-        "topic": "controller/buttons",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "2545cd06c080141b",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 140,
-        "y": 400,
-        "wires": [
-            [
-                "d57b5b99b68b526a",
-                "50319a60165a4f9f"
-            ]
-        ]
-    },
-    {
-        "id": "3e15ba54edf45d2e",
-        "type": "influxdb out",
-        "z": "f6f2187d.f17ca8",
-        "influxdb": "b9cc8403d2db1c62",
-        "name": "influxdb out",
-        "measurement": "buttons",
-        "precision": "u",
-        "retentionPolicy": "",
-        "database": "database",
-        "precisionV18FluxV20": "ms",
-        "retentionPolicyV18Flux": "",
-        "org": "vives",
-        "bucket": "controller",
-        "x": 750,
-        "y": 500,
-        "wires": []
-    },
-    {
         "id": "b9cc8403d2db1c62",
         "type": "influxdb",
         "hostname": "influxdb",
@@ -512,7 +512,7 @@
         "sessionExpiry": ""
     },
     {
-        "id": "3801fe17067c0d06",
+        "id": "b1be4d0106c2f56e",
         "type": "global-config",
         "env": [],
         "modules": {
