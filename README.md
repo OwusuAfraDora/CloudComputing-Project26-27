@@ -55,3 +55,8 @@ The node red is used to subscribe to the mqtt topics to change the data and send
 ## InfluxDB
 Time series database, where we send out data to from our node red, in our bucket controller we have 2 parts one for joystick and one for buttons. The joystick has values X and Y while the buttons has A and B
 
+## Reflection
+Josse:
+- InfluxDB, Python en Docker Compose
+Dora:
+- Node-RED, CI/CD en MQTT
