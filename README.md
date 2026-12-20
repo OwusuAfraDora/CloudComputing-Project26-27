@@ -58,5 +58,6 @@ Time series database, where we send out data to from our node red, in our bucket
 ## Reflection
 Josse:
 - InfluxDB, Python en Docker Compose
+  
 Dora:
 - Node-RED, CI/CD en MQTT
