@@ -53,6 +53,21 @@ jobs:
       run:
         working-directory: /opt/stack
     steps:
+      - name: Write .env from secrets
+        env:
+          INFLUX_USER: ${{ secrets.INFLUX_USER }}
+          INFLUX_PASSWORD: ${{ secrets.INFLUX_PASSWORD }}
+          INFLUX_ORG: ${{ secrets.INFLUX_ORG }}
+          INFLUX_BUCKET: ${{ secrets.INFLUX_BUCKET }}
+          INFLUX_TOKEN: ${{ secrets.INFLUX_TOKEN }}
+       run: |
+         umask 077
+          printf '%s\n' \
+            "INFLUX_USER=$INFLUX_USER" \
+            "INFLUX_PASSWORD=$INFLUX_PASSWORD" \
+            "INFLUX_ORG=$INFLUX_ORG" \
+            "INFLUX_BUCKET=$INFLUX_BUCKET" \
+            "INFLUX_TOKEN=$INFLUX_TOKEN" > .env
       - name: Update code
         run: git pull --ff-only origin main
       - name: Deploy stack
