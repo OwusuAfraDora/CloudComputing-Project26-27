@@ -19,7 +19,7 @@ docker compose up --build
 ```
 now you will see that the containers have started in your terminal and also that they are added in docker desktop
 
-# Belangrijk: token invullen in Node-RED !!!
+# Important: add token for influx in Node-RED !!!
 
 1. Open http://localhost:1880.
 2. dubbelclick on a influxdb out node en click on the pencil next to the database server name
