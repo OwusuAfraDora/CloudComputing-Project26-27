@@ -60,8 +60,8 @@ jobs:
           INFLUX_ORG: ${{ secrets.INFLUX_ORG }}
           INFLUX_BUCKET: ${{ secrets.INFLUX_BUCKET }}
           INFLUX_TOKEN: ${{ secrets.INFLUX_TOKEN }}
-       run: |
-         umask 077
+        run: |
+          umask 077
           printf '%s\n' \
             "INFLUX_USER=$INFLUX_USER" \
             "INFLUX_PASSWORD=$INFLUX_PASSWORD" \
