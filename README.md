@@ -19,6 +19,16 @@ docker compose up --build
 ```
 now you will see that the containers have started in your terminal and also that they are added in docker desktop
 
+# Belangrijk: token invullen in Node-RED !!!
+
+1. Open http://localhost:1880.
+2. dubbelclick on a influxdb out node en click on the pencil next to the database server name
+   (the database server node).
+3. Write the token that is in the .env file into the place for "influx token"
+4. click **update** then **done** and **deploy**
+
+### Without this step you will get a 401 error unauthorized and there will be no data in the influxdb
+
 ## Navigating
 In docker desktop you will see the container running and you can open the container folder to see what images are running inside of it.
 
