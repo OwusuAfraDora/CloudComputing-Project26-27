@@ -2,6 +2,7 @@ import json
 import os
 import random
 import time
+
 import paho.mqtt.client as mqtt
 
 THE_BROKER = os.getenv("MQTT_BROKER", "localhost")
