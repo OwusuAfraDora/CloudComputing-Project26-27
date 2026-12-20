@@ -51,7 +51,7 @@ jobs:
     runs-on: [self-hosted, student-vm]
     defaults:
       run:
-        working-directory: opt/stack
+        working-directory: /opt/stack
     steps:
       - name: Update code
         run: git pull --ff-only origin main
